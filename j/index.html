@@ -11,15 +11,15 @@
 @font-face{font-family:Lalezar;font-display:swap;src:url(../f/Lalezar-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Alexandria;font-display:swap;src:url(../f/Alexandria-arabic.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Alexandria;font-display:swap;src:url(../f/Alexandria-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
-:root{--ink:#17130f;--a:#e0312b;--b:#1746d1;--gold:#ffc21a}
+:root{--ink:#17130f;--a:#e0312b;--b:#1746d1;--gold:#ffc21a;--tc:#0b7f50;--td:#7a35c4}html.night{--gold:#3a3222;--a:#7c3a35;--b:#354c7a;--tc:#305c47;--td:#574175}.night:not(.a,.b,.c,.d) body{color:#ebe4d6}.night #bell:not(:disabled){background:#cfc6b3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-html{background:var(--gold);transition:background-color .2s}html.a{background:var(--a)}html.b{background:var(--b)}
+html{background:var(--gold);transition:background-color .2s}html.a{background:var(--a)}html.b{background:var(--b)}html.c{background:var(--tc)}html.d{background:var(--td)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;padding:max(1rem,env(safe-area-inset-top)) 1.2rem max(1.2rem,env(safe-area-inset-bottom));color:var(--ink);font:600 1.1rem/1.5 Alexandria,Tahoma,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow-x:clip}
-.a body,.b body{color:#fff}
+:is(.a,.b,.c,.d) body{color:#fff}
 h1,h2,button,.big,input{font-family:Lalezar,Alexandria,sans-serif;font-weight:400;line-height:1.3;margin:0}h1{font-size:2.6rem}h2{font-size:2rem;text-wrap:balance}p{margin:.2rem 0}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem}header button{background:none;border:0;color:inherit;font:600 1rem Alexandria,sans-serif;text-decoration:underline;padding:.7rem 0;text-underline-offset:.3em}
 section{display:grid;align-content:center;gap:1rem;width:min(100%,30rem);margin:auto;text-align:center}
-button{cursor:pointer;color:inherit}.pick button,.enter button{min-height:5rem;padding:.8rem 1rem .5rem;font-size:2.1rem;color:#fff;border:4px solid var(--ink);border-radius:1.1rem;overflow-wrap:anywhere}.pick .a{background:var(--a)}.pick .b{background:var(--b)}.enter button{background:var(--ink)}
+button{cursor:pointer;color:inherit}.pick button,.enter button{min-height:5rem;padding:.8rem 1rem .5rem;font-size:2.1rem;color:#fff;border:4px solid var(--ink);border-radius:1.1rem;overflow-wrap:anywhere}.pick .a{background:var(--a)}.pick .b{background:var(--b)}.pick .c{background:var(--tc)}.pick .d{background:var(--td)}.enter button{background:var(--ink)}
 input{width:100%;min-height:4rem;padding:.7rem 1rem .4rem;font-size:1.7rem;text-align:center;color:var(--ink);background:#fff;border:4px solid var(--ink);border-radius:1.1rem}#code{letter-spacing:.35em;text-transform:uppercase;direction:ltr}
 label{display:grid;gap:.4rem}:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #bell{justify-self:center;width:min(82vw,56vh,24rem);aspect-ratio:1;border-radius:50%;border:8px solid var(--ink);background:#fff;color:var(--ink);font-size:clamp(2.4rem,13vw,4.4rem);box-shadow:0 1.1rem 0 var(--ink);transition:transform .08s,box-shadow .08s;touch-action:none}
@@ -34,7 +34,7 @@ label{display:grid;gap:.4rem}:focus-visible{outline:4px solid #fff;outline-offse
 <header><h1>شبّة</h1><button id="change" hidden>غيّر الفريق</button></header>
 <main style="display:grid">
 <section class="enter" id="enter"><h2 id="why">اكتب الرمز اللي على الشاشة الكبيرة</h2><form id="f" style="display:grid;gap:1rem"><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="رمز الغرفة"><button>ادخل</button></form></section>
-<section class="pick" id="pick" hidden><label>اسمك (إذا تبي)<input id="name" maxlength="14" autocomplete="nickname"></label><h2>مع أي فريق؟</h2><div><button class="a" data-t="0">الصقور</button><button class="b" data-t="1">الهجن</button></div></section>
+<section class="pick" id="pick" hidden><label>اسمك (إذا تبي)<input id="name" maxlength="14" autocomplete="nickname"></label><h2>مع أي فريق؟</h2><div><button class="a" data-t="0">الصقور</button><button class="b" data-t="1">الهجن</button><button class="c" data-t="2" hidden></button><button class="d" data-t="3" hidden></button></div></section>
 <section id="play" hidden><button id="bell" disabled>استعد</button><p class="big" id="say" aria-live="polite"></p><p id="net" aria-live="polite"></p></section>
 </main>
 <script>/* The line between the big screen and the phones. A small MQTT client over WebSocket, to three free public relays at the same time, so one that is
@@ -84,12 +84,13 @@ const $=s=>document.querySelector(s),mem=(k,v)=>{try{if(v===undefined)return loc
 const id=Math.random().toString(36).slice(2,10);let line,team=-1,st=null,seen=0,sent=0,up=0,code='';
 const show=n=>['enter','pick','play'].forEach(k=>$('#'+k).hidden=k!==n);
 function paint(){
-  if(st)document.querySelectorAll('[data-t]').forEach(b=>b.textContent=st.names[+b.dataset.t]);
-  if(team<0)return;const b=$('#bell'),live=up&&Date.now()-seen<9000,f=st&&st.first,mine=f&&f.id===id,can=live&&st&&st.open&&sent!==st.n;
+  if(st){document.documentElement.classList.toggle('night',!!st.night);document.querySelectorAll('[data-t]').forEach(b=>{const n=st.names[+b.dataset.t];b.hidden=!n;b.textContent=n||''});if(team>=st.names.length)return $('#change').click()}
+  if(team<0)return;const b=$('#bell'),live=up&&Date.now()-seen<9000,f=st&&st.first,mine=f&&f.id===id,off=st&&st.on&&!st.on.includes(team),can=live&&st&&st.open&&!off&&sent!==st.n;
   b.disabled=!can;b.classList.toggle('won',!!mine);b.textContent=can?'اضغط':mine?'أنت الأول':sent&&st&&sent===st.n&&!f?'ضغطت':'استعد';
-  $('#say').textContent=mine?'جاوب الحين':f?(f.team===team?(f.name||'فريقك')+' ضغط أول من فريقك':'سبقك '+(f.name||st.names[f.team])):can?'':st?'أنت مع '+st.names[team]:'';
+  $('#say').textContent=mine?'جاوب الحين':f?(f.team===team?(f.name||'فريقك')+' ضغط أول من فريقك':'سبقك '+(f.name||st.names[f.team])):can?'':off?st.names[team]+' ما يلعبون هالجولة':st?'أنت مع '+st.names[team]:'';
   $('#net').textContent=!up?'نوصّلك بالشاشة…':!live?'الشاشة الكبيرة مو متصلة. خلّوا اللعبة مفتوحة عليها.':'';
 }
+const paintTeam=()=>{const c=document.documentElement.classList;c.remove(...'abcd');if(team>=0)c.add('abcd'[team])};
 const me=t=>({t,id,team,name:$('#name').value.trim()});
 async function enter(c){
   code=c;try{line=await joinRoom(c,'p',m=>{if(m.t!=='s'||st&&m.q<=st.q&&st.q-m.q<6e4)return;const was=st;st=m;seen=Date.now();if(m.first&&m.first.id===id&&!(was&&was.first&&was.first.id===id&&was.n===m.n))navigator.vibrate?.([60,40,60]);paint()},n=>{const was=up;up=n;if(n>was)line?.say(me('hi'));paint()})}
@@ -98,8 +99,8 @@ async function enter(c){
 }
 function press(e){e.preventDefault();if($('#bell').disabled)return;sent=st.n;line.say({...me('b'),n:st.n});navigator.vibrate?.(40);paint()}
 $('#bell').addEventListener('pointerdown',press);$('#bell').addEventListener('click',press);
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{team=+b.dataset.t;mem('name',$('#name').value.trim());document.documentElement.className='ab'[team];$('#change').hidden=false;show('play');line.say(me('hi'));paint();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}});
-$('#change').onclick=()=>{line.say(me('bye'));team=-1;document.documentElement.className='';$('#change').hidden=true;show('pick')};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{team=+b.dataset.t;mem('name',$('#name').value.trim());paintTeam();$('#change').hidden=false;show('play');line.say(me('hi'));paint();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}});
+$('#change').onclick=()=>{line.say(me('bye'));team=-1;paintTeam();$('#change').hidden=true;show('pick')};
 $('#f').onsubmit=e=>{e.preventDefault();const c=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('#why').textContent='الرمز ستة حروف وأرقام';return}enter(c)};
 setInterval(()=>{if(line&&team>=0)line.say(me('on'));paint()},4000);setInterval(paint,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&line&&team>=0){line.say(me('hi'));navigator.wakeLock?.request('screen').catch(()=>{})}});
