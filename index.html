@@ -1,11 +1,72 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>خاص</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ffc31f;color:#17130d;font:700 1.3rem/1.7 system-ui,sans-serif;text-align:center;padding:1rem;box-sizing:border-box}</style></head><body><p id="m">لحظة، نفتحها لك</p><script>
-(async()=>{const say=t=>document.getElementById('m').textContent=t,part=location.hash.slice(1).split('#'),mine=part.find(x=>x.startsWith('k=')),game=part.find(x=>x&&!x.startsWith('k='))||'';let k=mine&&mine.slice(2);
-try{k=k||localStorage.getItem('sahra.key')}catch(e){}
-if(!k)return say('هذي الصفحة خاصة. افتحها من الرابط الكامل اللي وصلك.');
-try{const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شبّة: لعبة أسئلة وتحديات جماعية للعائلة والأصحاب</title>
+<meta name="description" content="شبّة لعبة أسئلة عربية لفريقين على شاشة وحدة: تحدي الفئات، خلية الحروف، وش قالوا، وكشف الصورة. أكثر من 310 فئة، وجوالكم هو الجرس.">
+<link rel="canonical" href="https://faisalx1mz.github.io/box/">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffc21a">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA"><meta property="og:title" content="شبّة: لعبة أسئلة وتحديات جماعية"><meta property="og:description" content="أربع ألعاب لفريقين على شاشة وحدة، وجوالكم هو الجرس."><meta property="og:url" content="https://faisalx1mz.github.io/box/"><meta property="og:image" content="https://faisalx1mz.github.io/box/img/cats.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"شبّة","inLanguage":"ar","url":"https://faisalx1mz.github.io/box/","genre":["أسئلة","ألعاب جماعية"],"gamePlatform":"متصفح الويب","description":"لعبة أسئلة وتحديات جماعية لفريقين على شاشة وحدة."}</script>
+<style>
+@font-face{font-family:Lalezar;font-display:swap;src:url(f/Lalezar-arabic.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Lalezar;font-display:swap;src:url(f/Lalezar-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alexandria;font-display:swap;src:url(f/Alexandria-arabic.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;font-display:swap;src:url(f/Alexandria-latin.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#17130f;--a:#e0312b;--b:#1746d1;--gold:#ffc21a;--lime:#e9f2d3}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--gold);scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:500 1.08rem/1.75 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,button,#code{font-family:Lalezar,Alexandria,sans-serif;font-weight:400;line-height:1.25;margin:0;text-wrap:balance}p{margin:0}
+.in{width:min(100% - 2.4rem,72rem);margin-inline:auto}
+.top{min-height:min(100svh,54rem);display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding-block:2.5rem}
+h1{font-size:clamp(6rem,17vw,13rem);line-height:.95}.lead{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:600;max-width:24em;margin-block:1rem 1.8rem}
+.key{display:grid;gap:.7rem;padding:1.3rem;background:#fff;border:4px solid var(--ink);border-radius:1.2rem;max-width:32rem}.key label{font-weight:700}.key div{display:flex;gap:.6rem}
+#code{flex:1;min-width:0;padding:.7rem .8rem .4rem;font-size:1.5rem;letter-spacing:.08em;text-align:center;direction:ltr;text-transform:uppercase;border:3px solid var(--ink);border-radius:.8rem;background:var(--lime);color:var(--ink)}
+button{cursor:pointer;padding:.75rem 1.6rem .5rem;font-size:1.5rem;color:#fff;background:var(--ink);border:3px solid var(--ink);border-radius:.8rem}button:hover{background:var(--a)}button:disabled{opacity:.6}:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.pile{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.pile img{display:block;width:100%;aspect-ratio:.86;object-fit:cover;border:4px solid var(--ink);border-radius:1.1rem}.pile img:nth-child(even){transform:translateY(2.4rem)}
+.band{height:1.5rem;border-block:4px solid var(--ink);background:repeating-linear-gradient(90deg,var(--a) 0 1.5rem,#fff 1.5rem 2rem,var(--ink) 2rem 3rem,#fff 3rem 3.5rem,var(--b) 3.5rem 5rem,var(--gold) 5rem 5.5rem)}
+.games{background:var(--lime);padding-block:4rem}h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:1.6rem}
+.games ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 3rem}.games li{display:grid;grid-template-columns:8rem 1fr;gap:1.3rem;align-items:center}.games img{width:100%;aspect-ratio:.86;object-fit:cover;border:3px solid var(--ink);border-radius:.8rem}h3{font-size:1.9rem}
+.how{background:var(--b);color:#fff;padding-block:4rem}.how ol{margin:0;padding-inline-start:1.6rem;display:grid;gap:1rem;font-size:1.25rem;font-weight:600;max-width:44em}
+.names{padding-block:4rem}.names p{font:400 clamp(1.4rem,3vw,2.1rem)/1.6 Lalezar,Alexandria;max-width:34em}
+.faq{background:#fff;padding-block:4rem}.faq dl{margin:0;max-width:46em}.faq dt{font-weight:700;font-size:1.2rem;margin-top:1.4rem}.faq dd{margin:0}
+footer{background:var(--ink);color:#fff;padding-block:1.6rem;font-size:1rem}
+@media(max-width:800px){.top{grid-template-columns:1fr;min-height:0;gap:2rem}.pile{grid-template-columns:repeat(4,1fr);gap:.5rem}.pile img{border-width:3px;border-radius:.7rem}.pile img:nth-child(even){transform:none}.games ul{grid-template-columns:1fr}.games li{grid-template-columns:6rem 1fr}.key div{flex-wrap:wrap}.key button{flex:1}#code{flex-basis:100%;font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--gold);font-weight:700;font-size:1.3rem;z-index:9}
+</style>
+</head>
+<body>
+<p id="wait" hidden>لحظة، نفتحها لك</p>
+<div class="in top"><div><h1>شبّة</h1><p class="lead">أربع ألعاب أسئلة لفريقين على شاشة وحدة. لمّوا العيلة أو الأصحاب، وجوالاتكم هي الجرس.</p>
+<form class="key" id="f"><label for="code">عندك رمز دخول؟</label><div><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX"><button id="go">ادخل</button></div><p id="m" aria-live="polite">اللعبة خاصة الحين، وما تفتح إلا برمز من صاحبها.</p></form></div>
+<div class="pile"><img src="img/cats.webp" alt="تحدي الفئات"><img src="img/hive.webp" alt="خلية الحروف"><img src="img/feud.webp" alt="وش قالوا؟"><img src="img/shot.webp" alt="كشف الصورة"></div></div>
+<div class="band"></div>
+<div class="games"><div class="in"><h2>أربع ألعاب في مكان واحد</h2><ul>
+<li><img src="img/cats.webp" alt="" loading="lazy"><div><h3>تحدي الفئات</h3><p>اختاروا ست فئات من 310. كل سؤال بـ200 أو 400 أو 600، ولكل فريق ثلاث مساعدات.</p></div></li>
+<li><img src="img/hive.webp" alt="" loading="lazy"><div><h3>خلية الحروف</h3><p>كل خلية فيها حرف والجواب يبدأ به. وصّلوا طريقكم من طرف لطرف قبل الفريق الثاني.</p></div></li>
+<li><img src="img/feud.webp" alt="" loading="lazy"><div><h3>وش قالوا؟</h3><p>خمّنوا أشهر الإجابات. مواجهة، وثلاث أخطاء، وسرقة نقاط، وجولة سريعة.</p></div></li>
+<li><img src="img/shot.webp" alt="" loading="lazy"><div><h3>كشف الصورة</h3><p>الصورة تنكشف مربع مربع. اللي يعرفها أبدر ياخذ نقاط أكثر.</p></div></li></ul></div></div>
+<div class="how"><div class="in"><h2>كيف تنلعب؟</h2><ol><li>افتحوا اللعبة على شاشة كبيرة: كمبيوتر أو تلفزيون أو آيباد.</li><li>انقسموا فريقين وسمّوا فرقكم.</li><li>صوّروا المربع بكاميرا الجوال، ويصير جوالكم جرس.</li><li>جاوبوا واجمعوا النقاط. كل مرة تلعبون تطلع أسئلة جديدة.</li></ol></div></div>
+<div class="names"><div class="in"><h2>من فئاتها</h2><p>السعودية، الدوري السعودي، كأس العالم، ون بيس، بريكنق باد، نتفليكس، قصص الأنبياء، جزء عم، أكلات بالصور، أعلام بالصور، سيارات، ماينكرافت، ألغاز، بدون كلام، أمثال وكلام أول، سافر حول العالم، الفضاء، خمن بالإيموجي، قهوة وحلى، شباب البومب، وغيرها كثير.</p></div></div>
+<div class="faq"><div class="in"><h2>أسئلة تتكرر</h2><dl><dt>هل أقدر ألعبها الحين؟</dt><dd>لازم رمز دخول. اللعبة خاصة حاليًا وما هي مفتوحة للكل.</dd><dt>كم واحد يلعب؟</dt><dd>فريقين، وكل فريق واحد أو أكثر.</dd><dt>هل نحتاج نحمّل شي؟</dt><dd>لا، تشتغل من المتصفح. والجوال ينضم من الكاميرا بدون تطبيق.</dd><dt>هل تحتاج إنترنت؟</dt><dd>نعم، عشان الصور ومقاطع الأغاني وجرس الجوال.</dd></dl></div></div>
+<footer><div class="in">شبّة</div></footer>
+<script>
+(async()=>{const $=i=>document.getElementById(i),part=location.hash.slice(1).split('#'),mine=part.find(x=>x.startsWith('k=')),game=part.find(x=>x&&!x.startsWith('k='))||'';let old='';try{old=localStorage.getItem('sahra.key')||''}catch{}
+const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function open(k){$('wait').hidden=false;const key=await crypto.subtle.importKey('raw',un(k),'AES-GCM',false,['decrypt']);
 const BOX=async u=>{const r=await fetch(u);if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
 const page=await BOX('d/ad99ff07a369c450b002cf7d'),text=await new Response(new Blob([page]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-try{localStorage.setItem('sahra.key',k)}catch(e){}
+try{localStorage.setItem('sahra.key',k)}catch{}
 history.replaceState(null,'',location.pathname+(game?'#'+game:''));window.BOX=BOX;window.BOXKEY=k;document.open();document.write(text);document.close()}
-catch(e){say(e.message==='net'||e instanceof TypeError?'ما قدرنا نحمّلها. تأكد من الإنترنت وحدّث الصفحة.':'الرابط ناقص أو غلط. اطلبه مرة ثانية من اللي أرسله لك.')}})()
-</script></body></html>
+const fail=(e,t)=>{$('wait').hidden=true;$('m').textContent=e.message==='net'||e instanceof TypeError?'ما قدرنا نحمّلها. تأكد من الإنترنت وحدّث الصفحة.':t};
+const ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+$('code').oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);e.target.value=v.replace(/(.{4})(?=.)/g,'$1-')};
+$('f').onsubmit=async e=>{e.preventDefault();const c=$('code').value.replace(/-/g,'');if(c.length!==12){$('m').textContent='الرمز 12 حرف ورقم';return}$('go').disabled=true;$('m').textContent='نتأكد من الرمز…';
+try{const W={"s":"PGsFKkX1K6URUVrmomqBsg","i":"cUxD0NuhgI_3u3mp","n":1000000,"d":"3DNWcvcEmMM8AN7Y36vyZ8ju85O6XR8iDTmE9EzPE4-s3acHXS1epPbo9uFJn1PpIM2-kvSmv_6zOkg"},b=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']),w=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(W.s),iterations:W.n},b,{name:'AES-GCM',length:256},false,['decrypt']);await open(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(W.i)},w,un(W.d))))}catch(x){fail(x,'الرمز غلط. تأكد منه وجرّب مرة ثانية.')}if($('go'))$('go').disabled=false};
+const k=mine?mine.slice(2):old;if(k)try{await open(k)}catch(e){if(!mine&&!(e.message==='net'||e instanceof TypeError))try{localStorage.removeItem('sahra.key')}catch{}fail(e,mine?'الرابط ناقص أو غلط. اطلبه مرة ثانية من اللي أرسله لك.':'رمزك القديم انتهى. اطلب الجديد من صاحب اللعبة.')}
+})()
+</script>
+</body>
+</html>
